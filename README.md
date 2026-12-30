@@ -197,7 +197,7 @@ Rancangan antarmuka pengguna disusun dalam format *mid-fidelity wireframe* denga
 
 ---
 
-## 7. Konvensi Penamaan Berkas dan Struktur Direktori Repositori
+## 7. Konvensi Penamaan Berkas dan Struktur Direktori Repositori kelompok 8
 
 Untuk memudahkan pemeriksaan, pengelolaan versi, dan pengurutan otomatis pada VS Code maupun GitHub, berkas artefak satuan menggunakan pola penamaan standar `K8_[jenis_artefak]_[nomor_urut]_[nama_use_case]_v01.[ekstensi]`.
 
