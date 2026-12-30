@@ -4,10 +4,6 @@ Repositori ini memuat dokumentasi resmi Analisis dan Perancangan Berorientasi Ob
 
 Uraian naratif mendalam mengenai dasar perancangan, latar belakang studi kasus, dan justifikasi teknis setiap diagram didokumentasikan secara terpisah pada berkas `00_Deskripsi/deskripsi.md` di dalam repositori ini.
 
-<p align="center">
-  <img src="08_Prototype/prototype-WF-02-cleandrive.png" alt="Pratinjau Antarmuka Pendaftaran Antrean dan Pembaruan Status CleanDrive Car Wash" width="900">
-</p>
-
 ---
 
 ## 1. Identitas Kelompok
@@ -118,17 +114,15 @@ Seluruh diagram pemodelan dan rancangan antarmuka dalam repositori ini mematuhi 
 
 ---
 
-## 6. Penjelasan Rinci dan Pratinjau Setiap Artefak
+## 6. Penjelasan Rinci Setiap Artefak
 
 ### 6.1 Use Case Diagram
 
-Use Case Diagram memodelkan keseluruhan kebutuhan fungsional sistem dari sudut pandang tiga aktor utama. Sebanyak 21 use case dihubungkan menggunakan relasi `«include»` untuk proses yang wajib dieksekusi secara otomatis (seperti validasi data kredensial pada proses login) dan relasi `«extend»` untuk proses opsional atau percabangan tindakan (seperti penerapan diskon member saat transaksi, pencetakan nota setelah pembayaran, operasi tambah/ubah/hapus pada data paket dan member, serta pencetakan laporan keuangan dari halaman laporan omzet).
-
-![Use Case Diagram CleanDrive Car Wash](01_Usecase/use-case-cleandrive-carwash.png)
+Use Case Diagram memodelkan keseluruhan kebutuhan fungsional sistem dari sudut pandang tiga aktor utama. Sebanyak 21 use case dihubungkan menggunakan relasi `«include»` untuk proses yang wajib dieksekusi secara otomatis (seperti validasi data kredensial pada proses login) dan relasi `«extend»` untuk proses opsional atau percabangan tindakan (seperti penerapan diskon member saat transaksi, pencetakan nota setelah pembayaran, operasi tambah/ubah/hapus pada data paket dan member, serta pencetakan laporan keuangan dari halaman laporan omzet). Seluruh berkas Use Case Diagram tersimpan di dalam direktori `01_Usecase/`.
 
 ### 6.2 Skenario Use Case (9 Skenario Utama)
 
-Untuk menjaga efektivitas dokumentasi tanpa pengulangan isi, 21 use case pada Use Case Diagram dirangkum ke dalam 9 skenario utama. Setiap skenario disajikan dalam format tabel akademis yang memuat identitas use case, aktor, tujuan, deskripsi singkat, pasangan kegiatan aktor dan respon sistem pada *Skenario Normal* serta *Skenario Alternative*, hingga kondisi penutup pada *Skenario Akhir*.
+Untuk menjaga efektivitas dokumentasi tanpa pengulangan isi, 21 use case pada Use Case Diagram dirangkum ke dalam 9 skenario utama. Setiap skenario disajikan dalam format tabel akademis yang memuat identitas use case, aktor, tujuan, deskripsi singkat, pasangan kegiatan aktor dan respon sistem pada *Skenario Normal* serta *Skenario Alternative*, hingga kondisi penutup pada *Skenario Akhir*. Seluruh berkas tersimpan di dalam direktori `02_Skenario/`.
 
 | No | Nama Skenario Utama | Aktor Terkait | Cakupan Kode Use Case | Berkas Artefak |
 | :-: | :--- | :--- | :--- | :--- |
@@ -144,9 +138,7 @@ Untuk menjaga efektivitas dokumentasi tanpa pengulangan isi, 21 use case pada Us
 
 ### 6.3 Activity Diagram (AD-01 sampai AD-10)
 
-Activity Diagram menggambarkan alur kerja proses bisnis secara prosedural menggunakan partisi *swimlane* untuk memisahkan tanggung jawab antara aktor, sistem, dan perangkat pendukung seperti printer struk thermal atau layanan ekspor laporan. Setiap titik percabangan kondisi (*decision*) dilengkapi label *guard* yang jelas beserta *merge node* sebelum alur berlanjut ke tahap berikutnya. Diagram `AD-10` di bawah ini merangkum satu siklus layanan penuh lintas aktor, sementara `AD-01` hingga `AD-09` merinci masing-masing skenario secara terpisah di dalam direktori `03_Activity/`.
-
-![Activity Diagram End-to-End CleanDrive Car Wash](03_Activity/K8_activity_10_alur_end_to_end_v01.png)
+Activity Diagram menggambarkan alur kerja proses bisnis secara prosedural menggunakan partisi *swimlane* untuk memisahkan tanggung jawab antara aktor, sistem, dan perangkat pendukung seperti printer struk thermal atau layanan ekspor laporan. Setiap titik percabangan kondisi (*decision*) dilengkapi label *guard* yang jelas beserta *merge node* sebelum alur berlanjut ke tahap berikutnya. Diagram `AD-01` hingga `AD-09` merinci masing-masing skenario utama, sedangkan `AD-10` merangkum satu siklus layanan penuh lintas aktor secara *end-to-end* di dalam direktori `03_Activity/`.
 
 | Kode | Nama Activity Diagram | Cakupan Use Case | Berkas Artefak |
 | :--- | :--- | :--- | :--- |
@@ -163,7 +155,7 @@ Activity Diagram menggambarkan alur kerja proses bisnis secara prosedural menggu
 
 ### 6.4 Sequence Diagram (SD-01 sampai SD-09)
 
-Sequence Diagram memodelkan kronologi pertukaran pesan antar objek sistem berdasarkan urutan waktu dari atas ke bawah. Setiap diagram menampilkan kotak *lifeline* aktor, objek pengendali sistem, dan entitas data terkait di bagian atas dan bawah, dilengkapi garis *lifeline* putus-putus, *activation bar* selama objek memproses pesan, panah pesan bernomor yang berurutan, *self-call* untuk pemrosesan validasi internal, serta fragmen kombinasi `alt` dan `opt` untuk alur percabangan dan opsional.
+Sequence Diagram memodelkan kronologi pertukaran pesan antar objek sistem berdasarkan urutan waktu dari atas ke bawah. Setiap diagram menampilkan kotak *lifeline* aktor, objek pengendali sistem, dan entitas data terkait di bagian atas dan bawah, dilengkapi garis *lifeline* putus-putus, *activation bar* selama objek memproses pesan, panah pesan bernomor yang berurutan, *self-call* untuk pemrosesan validasi internal, serta fragmen kombinasi `alt` dan `opt` untuk alur percabangan dan opsional. Seluruh berkas tersimpan di dalam direktori `04_Squence/`.
 
 | Kode | Nama Sequence Diagram | Cakupan Use Case | Berkas Artefak |
 | :--- | :--- | :--- | :--- |
@@ -179,38 +171,19 @@ Sequence Diagram memodelkan kronologi pertukaran pesan antar objek sistem berdas
 
 ### 6.5 Class Diagram
 
-Class Diagram mendefinisikan struktur statis perangkat lunak yang menjadi landasan perancangan skema basis data dan implementasi kelas program. Rancangan ini terdiri atas 10 kelas utama yang dikelompokkan ke dalam empat domain (Domain Pengguna, Domain Pelanggan, Domain Operasional, dan Domain Pelaporan), dilengkapi 1 enumerasi `StatusCucian` (`MENUNGGU`, `DIPROSES`, `SELESAI`) untuk menjaga konsistensi nilai status, serta 14 relasi UML yang menggambarkan pewarisan (*Generalization*), komposisi (*Composition*), agregasi (*Aggregation*), asosiasi (*Association*), dan ketergantungan (*Dependency*).
-
-![Class Diagram CleanDrive Car Wash](05_Class/class-cleandrive-carwash.png)
+Class Diagram mendefinisikan struktur statis perangkat lunak yang menjadi landasan perancangan skema basis data dan implementasi kelas program. Rancangan ini terdiri atas 10 kelas utama yang dikelompokkan ke dalam empat domain (Domain Pengguna, Domain Pelanggan, Domain Operasional, dan Domain Pelaporan), dilengkapi 1 enumerasi `StatusCucian` (`MENUNGGU`, `DIPROSES`, `SELESAI`) untuk menjaga konsistensi nilai status, serta 14 relasi UML yang menggambarkan pewarisan (*Generalization*), komposisi (*Composition*), agregasi (*Aggregation*), asosiasi (*Association*), dan ketergantungan (*Dependency*). Seluruh berkas tersimpan di dalam direktori `05_Class/`.
 
 ### 6.6 Component Diagram
 
-Component Diagram memetakan pengelompokan kelas menjadi lima modul perangkat lunak yang bersifat modular dan terpisah tanggung jawabnya, yaitu **Antarmuka CleanDrive**, **Pengelola Autentikasi**, **Pengelola Operasional**, **Pengelola Paket & Member**, dan **Pengelola Laporan**. Komunikasi antar komponen dimodelkan melalui 5 *assembly connector* beserta *port* penyedia layanan dan 5 relasi `«dependency»` untuk memastikan keterikatan antar modul tetap terkendali dan mudah dipelihara.
-
-![Component Diagram CleanDrive Car Wash](06_Component/component-cleandrive-carwash.png)
+Component Diagram memetakan pengelompokan kelas menjadi lima modul perangkat lunak yang bersifat modular dan terpisah tanggung jawabnya, yaitu **Antarmuka CleanDrive**, **Pengelola Autentikasi**, **Pengelola Operasional**, **Pengelola Paket & Member**, dan **Pengelola Laporan**. Komunikasi antar komponen dimodelkan melalui 5 *assembly connector* beserta *port* penyedia layanan dan 5 relasi `«dependency»` untuk memastikan keterikatan antar modul tetap terkendali dan mudah dipelihara. Seluruh berkas tersimpan di dalam direktori `06_Component/`.
 
 ### 6.7 Deployment Diagram
 
-Deployment Diagram menggambarkan pemetaan fisik perangkat keras (*device*), lingkungan eksekusi (*execution environment*), dan artefak perangkat lunak saat sistem diterapkan pada lingkungan operasional nyata. Topologi terdiri atas 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi. Layanan ekspor laporan PDF/Excel (`:ReportExportService.js`) ditempatkan terintegrasi di dalam `:Web & Application Server` agar infrastruktur tetap efisien untuk skala usaha pencucian mobil.
-
-![Deployment Diagram CleanDrive Car Wash](07_Deployment/deployment-cleandrive-carwash.png)
+Deployment Diagram menggambarkan pemetaan fisik perangkat keras (*device*), lingkungan eksekusi (*execution environment*), dan artefak perangkat lunak saat sistem diterapkan pada lingkungan operasional nyata. Topologi terdiri atas 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi. Layanan ekspor laporan PDF/Excel (`:ReportExportService.js`) ditempatkan terintegrasi di dalam `:Web & Application Server` agar infrastruktur tetap efisien untuk skala usaha pencucian mobil. Seluruh berkas tersimpan di dalam direktori `07_Deployment/`.
 
 ### 6.8 Prototype UI/UX (WF-01 sampai WF-07)
 
-Rancangan antarmuka pengguna disusun dalam format *mid-fidelity wireframe* dengan palet warna abu-abu slate dan aksen biru laut guna menonjolkan hierarki informasi serta aksi utama. Layar operasional Kasir / Admin serta laporan Owner dirancang untuk tampilan Desktop Browser, sedangkan layar pemantauan status bagi Pelanggan (`WF-06`) dirancang khusus untuk tampilan Mobile Browser (390px). Setiap layar juga mendokumentasikan empat kondisi antarmuka: Normal, Kosong, Memuat, dan Galat.
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="08_Prototype/prototype-WF-03-cleandrive.png" alt="WF-03 Catat Transaksi dan Pratinjau Cetak Nota" width="100%"><br>
-      <sub><b>WF-03:</b> Catat Transaksi dan Pratinjau Struk 58mm (Kasir / Admin)</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="08_Prototype/prototype-WF-06-cleandrive.png" alt="WF-06 Pantau Status Cucian Mobile" width="100%"><br>
-      <sub><b>WF-06:</b> Pantau Status Cucian via Kode Nota (Pelanggan Mobile)</sub>
-    </td>
-  </tr>
-</table>
+Rancangan antarmuka pengguna disusun dalam format *mid-fidelity wireframe* dengan palet warna abu-abu slate dan aksen biru laut guna menonjolkan hierarki informasi serta aksi utama. Layar operasional Kasir / Admin serta laporan Owner dirancang untuk tampilan Desktop Browser, sedangkan layar pemantauan status bagi Pelanggan (`WF-06`) dirancang khusus untuk tampilan Mobile Browser (390px). Setiap layar juga mendokumentasikan empat kondisi antarmuka: Normal, Kosong, Memuat, dan Galat. Seluruh berkas tersimpan di dalam direktori `08_Prototype/`.
 
 | Kode | Nama Layar Prototype | Aktor | Perangkat | Berkas Artefak |
 | :--- | :--- | :--- | :--- | :--- |
@@ -232,13 +205,13 @@ Untuk memudahkan pemeriksaan, pengelolaan versi, dan pengurutan otomatis pada VS
 Kelompok_8_UML_Sistem_Manajemen_Carwash/
 ├── 00_Deskripsi/     # Penjelasan naratif lengkap latar belakang dan setiap artefak (deskripsi.md)
 ├── 01_Usecase/       # Use Case Diagram (.drawio, .png)
-├── 02_Skenario/      # 9 Skenario Use Case K8_skenario_01 s.d. 09 (.drawio, .png)
-├── 03_Activity/      # 10 Activity Diagram K8_activity_01 s.d. 10 (.drawio, .png)
-├── 04_Squence/       # 9 Sequence Diagram K8_sequence_01 s.d. 09 (.drawio, .png)
-├── 05_Class/         # Class Diagram (.drawio, .png)
-├── 06_Component/     # Component Diagram (.drawio, .png)
-├── 07_Deployment/    # Deployment Diagram (.drawio, .png)
-├── 08_Prototype/     # 7 Layar Prototype WF-01 s.d. WF-07 (.drawio, .png)
+├── 02_Skenario/      # 9 Skenario Use Case K8_skenario_01 s.d. 09 (.drawio, .png, .pdf)
+├── 03_Activity/      # 10 Activity Diagram K8_activity_01 s.d. 10 (.drawio, .png, .svg)
+├── 04_Squence/       # 9 Sequence Diagram K8_sequence_01 s.d. 09 (.drawio, .png, .svg)
+├── 05_Class/         # Class Diagram (.drawio, .png, .svg)
+├── 06_Component/     # Component Diagram (.drawio, .png, .svg)
+├── 07_Deployment/    # Deployment Diagram (.drawio, .png, .svg)
+├── 08_Prototype/     # 7 Layar Prototype WF-01 s.d. WF-07 (.drawio, .png, .svg)
 └── README.md         # Dokumentasi utama repositori dan ringkasan seluruh artefak
 ```
 
