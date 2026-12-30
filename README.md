@@ -1,11 +1,11 @@
 # Sistem Informasi Manajemen Car Wash (CleanDrive Car Wash)
 
-Repositori ini merupakan dokumentasi resmi Analisis dan Perancangan Berorientasi Objek (*Object-Oriented Analysis and Design* / OOAD) untuk **Sistem Informasi Manajemen Car Wash (CleanDrive Car Wash)**. Seluruh artefak pemodelan disusun secara sistematis menggunakan standar *Unified Modeling Language* (UML) versi 2.x, mencakup pemodelan kebutuhan fungsional, skenario interaksi, alur aktivitas, interaksi objek, struktur kelas, arsitektur komponen, topologi perangkat keras, hingga rancangan antarmuka pengguna (*Prototype UI/UX*).
+Repositori ini memuat dokumentasi resmi Analisis dan Perancangan Berorientasi Objek (*Object-Oriented Analysis and Design* / OOAD) untuk **Sistem Informasi Manajemen Car Wash (CleanDrive Car Wash)**. Seluruh artefak pemodelan disusun secara sistematis mengacu pada standar *Unified Modeling Language* (UML) versi 2.x, mencakup pemodelan kebutuhan fungsional, skenario interaksi pengguna, alur aktivitas bisnis, urutan pertukaran pesan antar objek, struktur kelas statis, arsitektur komponen perangkat lunak, topologi penerapan fisik, hingga rancangan antarmuka pengguna (*Prototype UI/UX*).
 
-Uraian naratif yang lebih rinci mengenai latar belakang studi kasus dan dasar keputusan teknis setiap diagram dapat dibaca pada berkas `deskripsi.md` di dalam repositori ini.
+Uraian naratif mendalam mengenai dasar perancangan, latar belakang studi kasus, dan justifikasi teknis setiap diagram didokumentasikan secara terpisah pada berkas `00_Deskripsi/deskripsi.md` di dalam repositori ini.
 
 <p align="center">
-  <img src="Prototype/prototype-WF-02-cleandrive.png" alt="Pratinjau Antarmuka Pendaftaran Antrean dan Pembaruan Status CleanDrive Car Wash" width="900">
+  <img src="08_Prototype/prototype-WF-02-cleandrive.png" alt="Pratinjau Antarmuka Pendaftaran Antrean dan Pembaruan Status CleanDrive Car Wash" width="900">
 </p>
 
 ---
@@ -23,25 +23,56 @@ Dokumentasi dan pemodelan sistem ini disusun oleh **Kelompok 8**, Program Studi 
 
 ---
 
-## 2. Latar Belakang dan Ringkasan Sistem
+## 2. Latar Belakang, Permasalahan, dan Tujuan Perancangan
 
-Pengelolaan operasional usaha pencucian mobil secara konvensional sering menghadapi berbagai kendala administratif, seperti pencatatan antrean kendaraan pada buku manual yang rawan tercecer, perhitungan tarif dan potongan harga pelanggan tetap yang kurang akurat, kesulitan pelanggan dalam mengetahui progres pengerjaan kendaraan tanpa bertanya langsung ke meja layanan, serta lamanya proses rekapitulasi laporan omzet harian maupun bulanan bagi pemilik usaha.
+### 2.1 Latar Belakang dan Permasalahan
 
-**CleanDrive Car Wash** dirancang sebagai solusi sistem informasi berbasis web yang mengintegrasikan seluruh rangkaian proses bisnis tersebut ke dalam satu basis data terpusat. Melalui sistem ini, pencatatan antrean di lokasi, pengelolaan paket layanan, pengelolaan keanggotaan member, pencatatan transaksi pembayaran, pencetakan bukti bayar menggunakan printer struk thermal 58mm, pembaruan status pengerjaan kendaraan, pemantauan progres cucian secara mandiri oleh pelanggan, serta penyusunan laporan keuangan bagi pemilik usaha dapat berjalan secara terstruktur, konsisten, dan terdokumentasi dengan baik.
+Operasional harian usaha pencucian mobil melibatkan rangkaian aktivitas yang saling berkaitan erat, mulai dari penerimaan kendaraan pelanggan di lokasi, pencatatan nomor antrean, pemilihan paket layanan pencucian, perhitungan biaya dan potongan harga bagi pelanggan tetap (member), pencetakan bukti pembayaran fisik, pembaruan tahapan pengerjaan kendaraan, hingga penyusunan rekapitulasi omzet harian maupun bulanan bagi pemilik usaha.
+
+Pada pengelolaan konvensional yang masih mengandalkan pencatatan manual di buku antrean atau nota kertas terpisah, sering muncul berbagai permasalahan operasional, antara lain:
+
+1. **Ketidaktertiban Pencatatan Antrean:** Data kendaraan yang masuk rawan tercecer atau tertukar urutan pengerjaannya ketika jumlah pelanggan meningkat.
+2. **Risiko Kesalahan Perhitungan Transaksi:** Perhitungan manual terhadap tarif paket layanan dan potongan diskon member aktif berpotensi menimbulkan selisih nominal pembayaran.
+3. **Kurangnya Transparansi Progres Cucian:** Pelanggan harus bertanya secara berulang ke meja kasir untuk memastikan apakah kendaraannya masih menunggu, sedang dicuci, atau sudah selesai.
+4. **Lambatnya Rekapitulasi Keuangan:** Pemilik usaha memerlukan waktu lama untuk mengumpulkan dan menjumlahkan nota fisik guna mengetahui total transaksi serta omzet pada periode tertentu.
+
+### 2.2 Tujuan Perancangan Sistem
+
+Perancangan **CleanDrive Car Wash** bertujuan untuk menyediakan cetak biru sistem informasi berbasis web yang terintegrasi dalam satu basis data terpusat. Melalui rancangan ini, seluruh proses pencatatan antrean di lokasi, pengelolaan data master paket dan member, pencatatan transaksi beserta cetak struk thermal 58mm, pembaruan status pengerjaan secara berurutan, pemantauan progres cucian secara mandiri oleh pelanggan menggunakan Kode Nota, serta pelaporan omzet yang dapat diekspor ke format PDF dan Excel oleh pemilik usaha dapat dijalankan secara terstruktur, akurat, dan mudah diaudit.
 
 ---
 
 ## 3. Arsitektur Alur Utama Sistem
 
-Diagram alir berikut menggambarkan interaksi utama antara ketiga aktor sistem terhadap server aplikasi, perangkat pencetak struk, dan basis data terpusat:
+Secara konseptual, interaksi lintas aktor terhadap komponen server, perangkat cetak, dan basis data pada sistem CleanDrive Car Wash digambarkan melalui alur berikut:
 
-```mermaid
-flowchart LR
-    K[Kasir / Admin<br/>Desktop Browser] -->|Pendaftaran Antrean, Transaksi,<br/>Kelola Data Master, Update Status| S[Web & Application Server<br/>Node.js + Export Engine]
-    K -->|Cetak Struk Thermal 58mm<br/>USB / ESC-POS| PR[Printer Struk Thermal]
-    P[Pelanggan<br/>Mobile Browser] -->|Login & Pemantauan Status<br/>Menggunakan Kode Nota| S
-    O[Owner<br/>Desktop Browser] -->|Laporan Omzet & Ekspor<br/>Berkas PDF / Excel| S
-    S -->|Koneksi Basis Data<br/>TCP/IP :3306| DB[(Database Server<br/>MySQL)]
+```text
++----------------------------------+
+|         Kasir / Admin            |
+|        (Desktop Browser)         |
++----------------+-----------------+
+                 |
+                 |  1. Pendaftaran Antrean, Transaksi,
+                 |     Kelola Paket/Member, Update Status (HTTPS / REST)
+                 v
++----------------+-----------------+      USB / ESC-POS      +-------------------------+
+|    Web & Application Server      +------------------------>|  Printer Struk Thermal  |
+|   (Node.js + Export Engine)      |    Cetak Struk 58mm     |        (58mm)           |
++----+------------------------+----+                         +-------------------------+
+     ^                        |
+     | 2. Login & Pantau      | 4. Baca / Tulis Data Operasional
+     |    Status (Kode Nota)  |    (TCP/IP :3306)
+     |                        v
++----+------------------+  +--+------------------------+
+|       Pelanggan       |  |      Database Server      |
+|   (Mobile Browser)    |  |         (MySQL)           |
++-----------------------+  +---------------------------+
+     ^
+     | 3. Laporan Omzet & Ekspor PDF / Excel (HTTPS / REST)
++----+------------------+
+|         Owner         |
+|   (Desktop Browser)   |
++-----------------------+
 ```
 
 ---
@@ -50,24 +81,24 @@ flowchart LR
 
 ### 4.1 Pembagian Hak Akses Aktor
 
-Sistem membagi wewenang operasional ke dalam tiga peran aktor utama sesuai dengan fungsi nyata di lapangan:
+Sistem membagi wewenang operasional ke dalam tiga peran aktor utama sesuai dengan struktur tanggung jawab nyata di lapangan:
 
 | Aktor | Perangkat Akses | Ruang Lingkup Tanggung Jawab |
 | :--- | :--- | :--- |
-| **Kasir / Admin** | Desktop Browser dan Printer Struk Thermal | Bertanggung jawab penuh atas operasional harian di lokasi usaha, meliputi pendaftaran antrean kendaraan masuk, pembuatan akun pelanggan reguler secara otomatis, pencatatan transaksi pembayaran dan diskon member, pencetakan serta pencetakan ulang nota thermal 58mm, pengelolaan data master paket layanan dan data member, serta pembaruan status pengerjaan cucian. |
-| **Pelanggan** | Mobile Browser (390px) | Bertindak sebagai penerima layanan yang dapat masuk ke sistem dan memantau tahapan pengerjaan kendaraannya secara mandiri dengan memasukkan **Kode Nota** yang tertera pada struk fisik. |
-| **Owner** | Desktop Browser | Bertindak sebagai pengawas dan pengambil keputusan usaha yang mengakses laporan transaksi serta total omzet berdasarkan rentang periode tertentu, dan dapat mengekspor laporan keuangan tersebut ke dalam format **PDF** maupun **Excel**. |
+| **Kasir / Admin** | Desktop Browser dan Printer Struk Thermal 58mm | Bertanggung jawab penuh atas operasional harian di meja layanan, meliputi pendaftaran antrean kendaraan di lokasi, pembuatan akun pelanggan reguler secara otomatis, pencatatan transaksi pembayaran dan penerapan diskon member, pencetakan serta pencetakan ulang nota thermal 58mm, pengelolaan data master paket layanan dan data member, serta pembaruan status pengerjaan cucian. |
+| **Pelanggan** | Mobile Browser (390px) | Bertindak sebagai pengguna layanan yang masuk ke sistem melalui perangkat seluler untuk memantau status pengerjaan kendaraannya secara mandiri dengan memasukkan **Kode Nota** yang tertera pada struk fisik. |
+| **Owner** | Desktop Browser | Bertindak sebagai pengawas dan pengambil keputusan usaha yang mengakses halaman laporan transaksi dan omzet berdasarkan rentang periode tanggal tertentu, serta mengunduh laporan keuangan dalam format **PDF** maupun **Excel**. |
 
 ### 4.2 Aturan Bisnis Utama
 
-Seluruh diagram dan antarmuka dalam repositori ini mematuhi aturan bisnis berikut secara konsisten:
+Seluruh diagram pemodelan dan rancangan antarmuka dalam repositori ini mematuhi enam aturan bisnis baku berikut secara konsisten:
 
-1. **Pendaftaran Terpusat di Lokasi:** Pendaftaran antrean kendaraan hanya dapat dilakukan oleh **Kasir / Admin** di tempat usaha guna mencegah antrean fiktif. Apabila pelanggan reguler belum memiliki akun, sistem secara otomatis membuatkan akun pelanggan reguler dan menetapkan status cucian awal ke **Menunggu**.
-2. **Autentikasi Wajib:** Seluruh aktor diwajibkan melalui proses **Login** beserta **Validasi Data** kredensial sebelum dapat mengakses fitur apa pun di dalam sistem.
-3. **Pelacakan Menggunakan Kode Nota:** Pemantauan status pengerjaan kendaraan oleh pelanggan dilakukan sepenuhnya menggunakan input teks **Kode Nota** (sistem secara sengaja tidak menerapkan fitur *Scan QR Code* agar kompatibel dengan struk thermal 58mm standar tanpa ketergantungan pada kamera perangkat).
-4. **Urutan Status Pengerjaan Tetap:** Tahapan pengerjaan kendaraan berjalan secara berurutan melalui tiga status baku, yaitu **Menunggu**, **Diproses**, dan **Selesai**.
-5. **Penerapan Diskon Member Opsional:** Potongan harga khusus member hanya diterapkan secara opsional pada saat pencatatan transaksi apabila pelanggan terverifikasi memiliki status keanggotaan member aktif.
-6. **Pencetakan Nota Fleksibel:** Pencetakan struk pembayaran 58mm dapat dijalankan langsung setelah transaksi tersimpan lunas maupun diakses secara terpisah melalui menu cetak nota untuk kebutuhan cetak ulang.
+1. **Pendaftaran Terpusat di Lokasi:** Pendaftaran antrean kendaraan hanya dapat dilakukan oleh **Kasir / Admin** di tempat usaha guna mencegah antrean fiktif dan memastikan kendaraan telah tiba. Apabila pelanggan reguler belum memiliki akun, sistem secara otomatis membuatkan akun pelanggan reguler dan menetapkan status cucian awal ke **Menunggu**.
+2. **Autentikasi dan Validasi Wajib:** Seluruh aktor diwajibkan melalui proses **Login** beserta **Validasi Data** kredensial sebelum dapat mengakses fitur apa pun di dalam sistem.
+3. **Pelacakan Menggunakan Kode Nota (Tanpa Scan QR):** Pemantauan status pengerjaan kendaraan oleh pelanggan dilakukan sepenuhnya menggunakan input teks **Kode Nota**. Sistem secara sengaja tidak menerapkan fitur *Scan QR Code* agar kompatibel dengan format struk thermal 58mm standar tanpa bergantung pada kamera perangkat pelanggan.
+4. **Urutan Status Pengerjaan Baku:** Tahapan pengerjaan kendaraan berjalan secara berurutan melalui tiga status tetap, yaitu **Menunggu**, **Diproses**, dan **Selesai**.
+5. **Penerapan Diskon Member Bersifat Opsional:** Potongan harga khusus member hanya diterapkan pada saat pencatatan transaksi apabila pelanggan terverifikasi memiliki status keanggotaan member aktif.
+6. **Pencetakan Nota Fleksibel:** Pencetakan struk pembayaran 58mm dapat dijalankan langsung setelah transaksi tersimpan lunas maupun diakses secara terpisah melalui menu cetak nota untuk kebutuhan cetak ulang apabila struk sebelumnya rusak atau hilang.
 
 ---
 
@@ -75,174 +106,145 @@ Seluruh diagram dan antarmuka dalam repositori ini mematuhi aturan bisnis beriku
 
 | No | Artefak Pemodelan | Uraian Cakupan yang Dikerjakan | Format Berkas | Direktori |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Use Case Diagram** | Pemetaan 3 aktor dan 21 use case beserta relasi `«include»` dan `«extend»`. | `.drawio`, `.png` | `Use Case/` |
-| 2 | **Skenario Use Case** | 9 tabel skenario utama berformat akademis yang merangkum seluruh 21 use case (alur normal, alternatif, dan skenario akhir). | `.drawio`, `.png`, `.pdf` | `Skenario/` |
-| 3 | **Activity Diagram** | 10 diagram aktivitas *swimlane* (`AD-01` s.d. `AD-09` per skenario utama dan `AD-10` alur *end-to-end*). | `.drawio`, `.png`, `.svg` | `Activity/` |
-| 4 | **Sequence Diagram** | 9 diagram interaksi objek (`SD-01` s.d. `SD-09`) lengkap dengan *activation bar*, *self-call*, dan bingkai `alt`/`opt`. | `.drawio`, `.png`, `.svg` | `Sequence/` |
-| 5 | **Class Diagram** | 10 kelas utama dalam 4 domain, 1 enumerasi (`StatusCucian`), dan 14 relasi UML (*Generalization*, *Composition*, *Aggregation*, *Association*, *Dependency*). | `.drawio`, `.png`, `.svg` | `Class/` |
-| 6 | **Component Diagram** | 5 komponen perangkat lunak, 5 *assembly connector* beserta *port*, dan 5 relasi `«dependency»`. | `.drawio`, `.png`, `.svg` | `Component/` |
-| 7 | **Deployment Diagram** | 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi beserta protokol dan *multiplicity*. | `.drawio`, `.png`, `.svg` | `Deployment/` |
-| 8 | **Prototype UI/UX** | 7 layar *wireframe mid-fidelity* (`WF-01` s.d. `WF-07`) lengkap dengan dokumentasi state Normal, Kosong, Memuat, dan Galat. | `.drawio`, `.png`, `.svg` | `Prototype/` |
-| 9 | **Deskripsi Sistem** | Dokumen naratif lengkap mengenai latar belakang, aturan bisnis, dan penjelasan teknis setiap artefak. | `.md` | `deskripsi.md` |
+| 0 | **Deskripsi Sistem** | Dokumen naratif lengkap mengenai latar belakang, aturan bisnis, dan penjelasan teknis setiap artefak. | `.md` | `00_Deskripsi/` |
+| 1 | **Use Case Diagram** | Pemetaan 3 aktor dan 21 use case beserta relasi `«include»` dan `«extend»`. | `.drawio`, `.png` | `01_Usecase/` |
+| 2 | **Skenario Use Case** | 9 tabel skenario utama berformat akademis yang merangkum seluruh 21 use case (alur normal, alternatif, dan skenario akhir). | `.drawio`, `.png`, `.pdf` | `02_Skenario/` |
+| 3 | **Activity Diagram** | 10 diagram aktivitas *swimlane* (`AD-01` s.d. `AD-09` per skenario utama dan `AD-10` alur *end-to-end*). | `.drawio`, `.png`, `.svg` | `03_Activity/` |
+| 4 | **Sequence Diagram** | 9 diagram interaksi objek (`SD-01` s.d. `SD-09`) dengan lifeline atas-bawah, pesan bernomor, *activation bar*, *self-call*, dan fragmen `alt`/`opt`. | `.drawio`, `.png`, `.svg` | `04_Squence/` |
+| 5 | **Class Diagram** | 10 kelas utama dalam 4 domain, 1 enumerasi (`StatusCucian`), dan 14 relasi UML (*Generalization*, *Composition*, *Aggregation*, *Association*, *Dependency*). | `.drawio`, `.png`, `.svg` | `05_Class/` |
+| 6 | **Component Diagram** | 5 komponen perangkat lunak, 5 *assembly connector* beserta *port*, dan 5 relasi `«dependency»`. | `.drawio`, `.png`, `.svg` | `06_Component/` |
+| 7 | **Deployment Diagram** | 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi beserta protokol dan *multiplicity*. | `.drawio`, `.png`, `.svg` | `07_Deployment/` |
+| 8 | **Prototype UI/UX** | 7 layar *wireframe mid-fidelity* (`WF-01` s.d. `WF-07`) lengkap dengan dokumentasi state Normal, Kosong, Memuat, dan Galat. | `.drawio`, `.png`, `.svg` | `08_Prototype/` |
 
 ---
 
-## 6. Pratinjau dan Penjelasan Setiap Artefak
+## 6. Penjelasan Rinci dan Pratinjau Setiap Artefak
 
 ### 6.1 Use Case Diagram
 
-Use Case Diagram memodelkan keseluruhan kebutuhan fungsional sistem dari sudut pandang tiga aktor utama. Sebanyak 21 use case dihubungkan menggunakan relasi `«include»` untuk proses yang wajib dieksekusi (seperti validasi data pada login) dan relasi `«extend»` untuk proses opsional atau percabangan tindakan (seperti penerapan diskon member, cetak nota setelah bayar, operasi CRUD data master, dan ekspor laporan keuangan).
+Use Case Diagram memodelkan keseluruhan kebutuhan fungsional sistem dari sudut pandang tiga aktor utama. Sebanyak 21 use case dihubungkan menggunakan relasi `«include»` untuk proses yang wajib dieksekusi secara otomatis (seperti validasi data kredensial pada proses login) dan relasi `«extend»` untuk proses opsional atau percabangan tindakan (seperti penerapan diskon member saat transaksi, pencetakan nota setelah pembayaran, operasi tambah/ubah/hapus pada data paket dan member, serta pencetakan laporan keuangan dari halaman laporan omzet).
 
-![Use Case Diagram CleanDrive Car Wash](Use%20Case/use-case-cleandrive-carwash.png)
+![Use Case Diagram CleanDrive Car Wash](01_Usecase/use-case-cleandrive-carwash.png)
 
 ### 6.2 Skenario Use Case (9 Skenario Utama)
 
-Untuk menjaga efektivitas dokumentasi tanpa pengulangan, 21 use case pada Use Case Diagram dirangkum ke dalam 9 skenario utama. Setiap tabel skenario menguraikan identitas use case, aktor, tujuan, deskripsi singkat, pasangan kegiatan aktor dan respon sistem pada *Skenario Normal* serta *Skenario Alternative*, hingga kondisi penutup pada *Skenario Akhir*.
+Untuk menjaga efektivitas dokumentasi tanpa pengulangan isi, 21 use case pada Use Case Diagram dirangkum ke dalam 9 skenario utama. Setiap skenario disajikan dalam format tabel akademis yang memuat identitas use case, aktor, tujuan, deskripsi singkat, pasangan kegiatan aktor dan respon sistem pada *Skenario Normal* serta *Skenario Alternative*, hingga kondisi penutup pada *Skenario Akhir*.
 
-| No | Nama Skenario Utama | Aktor Terkait | Cakupan Kode Use Case |
-| :-: | :--- | :--- | :--- |
-| 1 | Login | Pelanggan, Kasir / Admin, Owner | `UC-20`, `UC-21` |
-| 2 | Input Pendaftaran Antrean | Kasir / Admin | `UC-01` |
-| 3 | Catat Transaksi & Pembayaran | Kasir / Admin | `UC-02`, `UC-03`, opsi `UC-04` |
-| 4 | Cetak Nota | Kasir / Admin | `UC-04` |
-| 5 | Kelola Paket Layanan | Kasir / Admin | `UC-05`, `UC-06`, `UC-07`, `UC-08` |
-| 6 | Kelola Data Member | Kasir / Admin | `UC-09`, `UC-10`, `UC-11`, `UC-12` |
-| 7 | Update Status Cucian | Kasir / Admin | `UC-13` |
-| 8 | Pantau Status Cucian | Pelanggan | `UC-16`, `UC-17`, `UC-18`, `UC-19` |
-| 9 | Lihat Laporan Transaksi & Omzet | Owner | `UC-14`, `UC-15` |
-
-<details>
-<summary>Tampilkan Pratinjau 9 Tabel Skenario Use Case</summary>
-
-| No | Skenario | Pratinjau |
-| :-: | :--- | :--- |
-| 01 | Login | ![Skenario 01 Login](Skenario/K8_skenario_01_login_v01.png) |
-| 02 | Input Pendaftaran Antrean | ![Skenario 02 Input Pendaftaran Antrean](Skenario/K8_skenario_02_input_pendaftaran_antrean_v01.png) |
-| 03 | Catat Transaksi & Pembayaran | ![Skenario 03 Catat Transaksi dan Pembayaran](Skenario/K8_skenario_03_catat_transaksi_pembayaran_v01.png) |
-| 04 | Cetak Nota | ![Skenario 04 Cetak Nota](Skenario/K8_skenario_04_cetak_nota_v01.png) |
-| 05 | Kelola Paket Layanan | ![Skenario 05 Kelola Paket Layanan](Skenario/K8_skenario_05_kelola_paket_layanan_v01.png) |
-| 06 | Kelola Data Member | ![Skenario 06 Kelola Data Member](Skenario/K8_skenario_06_kelola_data_member_v01.png) |
-| 07 | Update Status Cucian | ![Skenario 07 Update Status Cucian](Skenario/K8_skenario_07_update_status_cucian_v01.png) |
-| 08 | Pantau Status Cucian | ![Skenario 08 Pantau Status Cucian](Skenario/K8_skenario_08_pantau_status_cucian_v01.png) |
-| 09 | Lihat Laporan Transaksi & Omzet | ![Skenario 09 Lihat Laporan Transaksi dan Omzet](Skenario/K8_skenario_09_lihat_laporan_transaksi_omzet_v01.png) |
-
-</details>
+| No | Nama Skenario Utama | Aktor Terkait | Cakupan Kode Use Case | Berkas Artefak |
+| :-: | :--- | :--- | :--- | :--- |
+| 01 | Login | Pelanggan, Kasir / Admin, Owner | `UC-20`, `UC-21` | `K8_skenario_01_login_v01` |
+| 02 | Input Pendaftaran Antrean | Kasir / Admin | `UC-01` | `K8_skenario_02_input_pendaftaran_antrean_v01` |
+| 03 | Catat Transaksi & Pembayaran | Kasir / Admin | `UC-02`, `UC-03`, opsi `UC-04` | `K8_skenario_03_catat_transaksi_pembayaran_v01` |
+| 04 | Cetak Nota | Kasir / Admin | `UC-04` | `K8_skenario_04_cetak_nota_v01` |
+| 05 | Kelola Paket Layanan | Kasir / Admin | `UC-05`, `UC-06`, `UC-07`, `UC-08` | `K8_skenario_05_kelola_paket_layanan_v01` |
+| 06 | Kelola Data Member | Kasir / Admin | `UC-09`, `UC-10`, `UC-11`, `UC-12` | `K8_skenario_06_kelola_data_member_v01` |
+| 07 | Update Status Cucian | Kasir / Admin | `UC-13` | `K8_skenario_07_update_status_cucian_v01` |
+| 08 | Pantau Status Cucian | Pelanggan | `UC-16`, `UC-17`, `UC-18`, `UC-19` | `K8_skenario_08_pantau_status_cucian_v01` |
+| 09 | Lihat Laporan Transaksi & Omzet | Owner | `UC-14`, `UC-15` | `K8_skenario_09_lihat_laporan_transaksi_omzet_v01` |
 
 ### 6.3 Activity Diagram (AD-01 sampai AD-10)
 
-Activity Diagram menggambarkan alur kerja proses bisnis secara prosedural menggunakan partisi *swimlane* untuk memisahkan tanggung jawab antara aktor, sistem, dan perangkat pendukung seperti printer thermal atau layanan ekspor. Diagram `AD-10` berikut merangkum satu siklus layanan penuh lintas aktor, sementara `AD-01` hingga `AD-09` merinci setiap skenario secara terpisah.
+Activity Diagram menggambarkan alur kerja proses bisnis secara prosedural menggunakan partisi *swimlane* untuk memisahkan tanggung jawab antara aktor, sistem, dan perangkat pendukung seperti printer struk thermal atau layanan ekspor laporan. Setiap titik percabangan kondisi (*decision*) dilengkapi label *guard* yang jelas beserta *merge node* sebelum alur berlanjut ke tahap berikutnya. Diagram `AD-10` di bawah ini merangkum satu siklus layanan penuh lintas aktor, sementara `AD-01` hingga `AD-09` merinci masing-masing skenario secara terpisah di dalam direktori `03_Activity/`.
 
-![Activity Diagram End-to-End CleanDrive Car Wash](Activity/K8_activity_10_alur_end_to_end_v01.png)
+![Activity Diagram End-to-End CleanDrive Car Wash](03_Activity/K8_activity_10_alur_end_to_end_v01.png)
 
-<details>
-<summary>Tampilkan Pratinjau Activity Diagram AD-01 sampai AD-09</summary>
-
-| Kode | Nama Activity Diagram | Pratinjau |
-| :--- | :--- | :--- |
-| `AD-01` | Login & Validasi Data | ![AD-01 Login dan Validasi Data](Activity/K8_activity_01_login_v01.png) |
-| `AD-02` | Input Pendaftaran Antrean | ![AD-02 Input Pendaftaran Antrean](Activity/K8_activity_02_input_pendaftaran_antrean_v01.png) |
-| `AD-03` | Catat Transaksi & Pembayaran | ![AD-03 Catat Transaksi dan Pembayaran](Activity/K8_activity_03_catat_transaksi_pembayaran_v01.png) |
-| `AD-04` | Cetak Nota | ![AD-04 Cetak Nota](Activity/K8_activity_04_cetak_nota_v01.png) |
-| `AD-05` | Kelola Paket Layanan | ![AD-05 Kelola Paket Layanan](Activity/K8_activity_05_kelola_paket_layanan_v01.png) |
-| `AD-06` | Kelola Data Member | ![AD-06 Kelola Data Member](Activity/K8_activity_06_kelola_data_member_v01.png) |
-| `AD-07` | Update Status Cucian | ![AD-07 Update Status Cucian](Activity/K8_activity_07_update_status_cucian_v01.png) |
-| `AD-08` | Pantau Status Cucian | ![AD-08 Pantau Status Cucian](Activity/K8_activity_08_pantau_status_cucian_v01.png) |
-| `AD-09` | Lihat Laporan Transaksi & Omzet | ![AD-09 Lihat Laporan Transaksi dan Omzet](Activity/K8_activity_09_lihat_laporan_transaksi_omzet_v01.png) |
-
-</details>
+| Kode | Nama Activity Diagram | Cakupan Use Case | Berkas Artefak |
+| :--- | :--- | :--- | :--- |
+| `AD-01` | Login & Validasi Data | `UC-20`, `UC-21` | `K8_activity_01_login_v01` |
+| `AD-02` | Input Pendaftaran Antrean | `UC-01` | `K8_activity_02_input_pendaftaran_antrean_v01` |
+| `AD-03` | Catat Transaksi & Pembayaran | `UC-02`, `UC-03`, `UC-04` | `K8_activity_03_catat_transaksi_pembayaran_v01` |
+| `AD-04` | Cetak Nota | `UC-04` | `K8_activity_04_cetak_nota_v01` |
+| `AD-05` | Kelola Paket Layanan | `UC-05`, `UC-06`, `UC-07`, `UC-08` | `K8_activity_05_kelola_paket_layanan_v01` |
+| `AD-06` | Kelola Data Member | `UC-09`, `UC-10`, `UC-11`, `UC-12` | `K8_activity_06_kelola_data_member_v01` |
+| `AD-07` | Update Status Cucian | `UC-13` | `K8_activity_07_update_status_cucian_v01` |
+| `AD-08` | Pantau Status Cucian | `UC-16`, `UC-17`, `UC-18`, `UC-19` | `K8_activity_08_pantau_status_cucian_v01` |
+| `AD-09` | Lihat Laporan Transaksi & Omzet | `UC-14`, `UC-15` | `K8_activity_09_lihat_laporan_transaksi_omzet_v01` |
+| `AD-10` | Alur End-to-End CleanDrive Car Wash | `UC-01` s.d. `UC-21` | `K8_activity_10_alur_end_to_end_v01` |
 
 ### 6.4 Sequence Diagram (SD-01 sampai SD-09)
 
-Sequence Diagram memodelkan kronologi pertukaran pesan antar objek sistem berdasarkan pola arsitektur *Boundary-Control-Entity* (BCE). Setiap diagram memisahkan jalur hidup (*lifeline*) aktor, antarmuka pengguna (`<<boundary>>`), pengendali logika bisnis (`<<control>>`), dan entitas data (`<<entity>>`), serta menyertakan *self-call* untuk validasi internal dan bingkai interaksi `alt`/`opt` untuk menangani kondisi percabangan maupun pengecualian.
+Sequence Diagram memodelkan kronologi pertukaran pesan antar objek sistem berdasarkan urutan waktu dari atas ke bawah. Setiap diagram menampilkan kotak *lifeline* aktor, objek pengendali sistem, dan entitas data terkait di bagian atas dan bawah, dilengkapi garis *lifeline* putus-putus, *activation bar* selama objek memproses pesan, panah pesan bernomor yang berurutan, *self-call* untuk pemrosesan validasi internal, serta fragmen kombinasi `alt` dan `opt` untuk alur percabangan dan opsional.
 
-<details>
-<summary>Tampilkan Pratinjau Sequence Diagram SD-01 sampai SD-09</summary>
-
-| Kode | Nama Sequence Diagram | Pratinjau |
-| :--- | :--- | :--- |
-| `SD-01` | Login & Validasi Data | ![SD-01 Login](Sequence/K8_sequence_01_login_v01.png) |
-| `SD-02` | Input Pendaftaran Antrean | ![SD-02 Input Pendaftaran Antrean](Sequence/K8_sequence_02_input_pendaftaran_antrean_v01.png) |
-| `SD-03` | Catat Transaksi & Pembayaran | ![SD-03 Catat Transaksi dan Pembayaran](Sequence/K8_sequence_03_catat_transaksi_pembayaran_v01.png) |
-| `SD-04` | Cetak Nota | ![SD-04 Cetak Nota](Sequence/K8_sequence_04_cetak_nota_v01.png) |
-| `SD-05` | Kelola Paket Layanan | ![SD-05 Kelola Paket Layanan](Sequence/K8_sequence_05_kelola_paket_layanan_v01.png) |
-| `SD-06` | Kelola Data Member | ![SD-06 Kelola Data Member](Sequence/K8_sequence_06_kelola_data_member_v01.png) |
-| `SD-07` | Update Status Cucian | ![SD-07 Update Status Cucian](Sequence/K8_sequence_07_update_status_cucian_v01.png) |
-| `SD-08` | Pantau Status Cucian | ![SD-08 Pantau Status Cucian](Sequence/K8_sequence_08_pantau_status_cucian_v01.png) |
-| `SD-09` | Lihat Laporan Transaksi & Omzet | ![SD-09 Lihat Laporan Transaksi dan Omzet](Sequence/K8_sequence_09_lihat_laporan_transaksi_omzet_v01.png) |
-
-</details>
+| Kode | Nama Sequence Diagram | Cakupan Use Case | Berkas Artefak |
+| :--- | :--- | :--- | :--- |
+| `SD-01` | Login & Validasi Data | `UC-20`, `UC-21` | `K8_sequence_01_login_v01` |
+| `SD-02` | Input Pendaftaran Antrean | `UC-01` | `K8_sequence_02_input_pendaftaran_antrean_v01` |
+| `SD-03` | Catat Transaksi & Pembayaran | `UC-02`, `UC-03`, `UC-04` | `K8_sequence_03_catat_transaksi_pembayaran_v01` |
+| `SD-04` | Cetak Nota | `UC-04` | `K8_sequence_04_cetak_nota_v01` |
+| `SD-05` | Kelola Paket Layanan | `UC-05`, `UC-06`, `UC-07`, `UC-08` | `K8_sequence_05_kelola_paket_layanan_v01` |
+| `SD-06` | Kelola Data Member | `UC-09`, `UC-10`, `UC-11`, `UC-12` | `K8_sequence_06_kelola_data_member_v01` |
+| `SD-07` | Update Status Cucian | `UC-13` | `K8_sequence_07_update_status_cucian_v01` |
+| `SD-08` | Pantau Status Cucian | `UC-16`, `UC-17`, `UC-18`, `UC-19` | `K8_sequence_08_pantau_status_cucian_v01` |
+| `SD-09` | Lihat Laporan Transaksi & Omzet | `UC-14`, `UC-15` | `K8_sequence_09_lihat_laporan_transaksi_omzet_v01` |
 
 ### 6.5 Class Diagram
 
-Class Diagram mendefinisikan struktur statis perangkat lunak yang menjadi landasan perancangan skema basis data dan kelas program. Rancangan ini terdiri atas 10 kelas utama yang dikelompokkan ke dalam empat domain (Domain Pengguna, Domain Pelanggan, Domain Operasional, dan Domain Pelaporan), dilengkapi 1 enumerasi `StatusCucian` (`MENUNGGU`, `DIPROSES`, `SELESAI`) untuk menjaga konsistensi nilai status, serta 14 relasi UML yang menggambarkan pewarisan, komposisi, agregasi, asosiasi, dan ketergantungan antar kelas.
+Class Diagram mendefinisikan struktur statis perangkat lunak yang menjadi landasan perancangan skema basis data dan implementasi kelas program. Rancangan ini terdiri atas 10 kelas utama yang dikelompokkan ke dalam empat domain (Domain Pengguna, Domain Pelanggan, Domain Operasional, dan Domain Pelaporan), dilengkapi 1 enumerasi `StatusCucian` (`MENUNGGU`, `DIPROSES`, `SELESAI`) untuk menjaga konsistensi nilai status, serta 14 relasi UML yang menggambarkan pewarisan (*Generalization*), komposisi (*Composition*), agregasi (*Aggregation*), asosiasi (*Association*), dan ketergantungan (*Dependency*).
 
-![Class Diagram CleanDrive Car Wash](Class/class-cleandrive-carwash.png)
+![Class Diagram CleanDrive Car Wash](05_Class/class-cleandrive-carwash.png)
 
 ### 6.6 Component Diagram
 
-Component Diagram memetakan pengelompokan kelas menjadi lima modul perangkat lunak yang bersifat modular dan terpisah tanggung jawabnya, yaitu **Antarmuka CleanDrive**, **Pengelola Autentikasi**, **Pengelola Operasional**, **Pengelola Paket & Member**, dan **Pengelola Laporan**. Komunikasi antar komponen dimodelkan melalui 5 *assembly connector* beserta *port* penyedia layanan dan 5 relasi `«dependency»` untuk memastikan keterikatan antar modul tetap terukur.
+Component Diagram memetakan pengelompokan kelas menjadi lima modul perangkat lunak yang bersifat modular dan terpisah tanggung jawabnya, yaitu **Antarmuka CleanDrive**, **Pengelola Autentikasi**, **Pengelola Operasional**, **Pengelola Paket & Member**, dan **Pengelola Laporan**. Komunikasi antar komponen dimodelkan melalui 5 *assembly connector* beserta *port* penyedia layanan dan 5 relasi `«dependency»` untuk memastikan keterikatan antar modul tetap terkendali dan mudah dipelihara.
 
-![Component Diagram CleanDrive Car Wash](Component/component-cleandrive-carwash.png)
+![Component Diagram CleanDrive Car Wash](06_Component/component-cleandrive-carwash.png)
 
 ### 6.7 Deployment Diagram
 
-Deployment Diagram menggambarkan pemetaan fisik perangkat keras (*device*), lingkungan eksekusi (*execution environment*), dan artefak perangkat lunak saat sistem diterapkan pada lingkungan operasional. Topologi terdiri atas 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi. Layanan ekspor laporan PDF/Excel (`:ReportExportService.js`) ditempatkan terintegrasi di dalam `:Web & Application Server` agar infrastruktur tetap efisien untuk skala usaha pencucian mobil.
+Deployment Diagram menggambarkan pemetaan fisik perangkat keras (*device*), lingkungan eksekusi (*execution environment*), dan artefak perangkat lunak saat sistem diterapkan pada lingkungan operasional nyata. Topologi terdiri atas 6 node `<<device>>`, 7 `<<executionEnvironment>>`, 11 artefak, dan 5 jalur komunikasi. Layanan ekspor laporan PDF/Excel (`:ReportExportService.js`) ditempatkan terintegrasi di dalam `:Web & Application Server` agar infrastruktur tetap efisien untuk skala usaha pencucian mobil.
 
-![Deployment Diagram CleanDrive Car Wash](Deployment/deployment-cleandrive-carwash.png)
+![Deployment Diagram CleanDrive Car Wash](07_Deployment/deployment-cleandrive-carwash.png)
 
 ### 6.8 Prototype UI/UX (WF-01 sampai WF-07)
 
-Rancangan antarmuka pengguna disusun dalam format *mid-fidelity wireframe* dengan palet warna abu-abu slate dan aksen biru laut guna menonjolkan hierarki informasi dan aksi utama. Layar operasional Kasir / Admin serta laporan Owner dirancang untuk tampilan Desktop Browser, sedangkan layar pemantauan status bagi Pelanggan (`WF-06`) dirancang khusus untuk tampilan Mobile Browser (390px). Setiap layar juga mendokumentasikan empat kondisi antarmuka: Normal, Kosong, Memuat, dan Galat.
+Rancangan antarmuka pengguna disusun dalam format *mid-fidelity wireframe* dengan palet warna abu-abu slate dan aksen biru laut guna menonjolkan hierarki informasi serta aksi utama. Layar operasional Kasir / Admin serta laporan Owner dirancang untuk tampilan Desktop Browser, sedangkan layar pemantauan status bagi Pelanggan (`WF-06`) dirancang khusus untuk tampilan Mobile Browser (390px). Setiap layar juga mendokumentasikan empat kondisi antarmuka: Normal, Kosong, Memuat, dan Galat.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="Prototype/prototype-WF-03-cleandrive.png" alt="WF-03 Catat Transaksi dan Pratinjau Cetak Nota" width="100%"><br>
+      <img src="08_Prototype/prototype-WF-03-cleandrive.png" alt="WF-03 Catat Transaksi dan Pratinjau Cetak Nota" width="100%"><br>
       <sub><b>WF-03:</b> Catat Transaksi dan Pratinjau Struk 58mm (Kasir / Admin)</sub>
     </td>
     <td align="center" width="50%">
-      <img src="Prototype/prototype-WF-06-cleandrive.png" alt="WF-06 Pantau Status Cucian Mobile" width="100%"><br>
+      <img src="08_Prototype/prototype-WF-06-cleandrive.png" alt="WF-06 Pantau Status Cucian Mobile" width="100%"><br>
       <sub><b>WF-06:</b> Pantau Status Cucian via Kode Nota (Pelanggan Mobile)</sub>
     </td>
   </tr>
 </table>
 
-<details>
-<summary>Tampilkan Pratinjau Lengkap 7 Layar Prototype (WF-01 sampai WF-07)</summary>
-
-| Kode | Nama Layar | Aktor | Perangkat | Pratinjau |
+| Kode | Nama Layar Prototype | Aktor | Perangkat | Berkas Artefak |
 | :--- | :--- | :--- | :--- | :--- |
-| `WF-01` | Login Sistem | Semua Aktor | Desktop | ![WF-01 Login Sistem](Prototype/prototype-WF-01-cleandrive.png) |
-| `WF-02` | Pendaftaran Antrean & Update Status | Kasir / Admin | Desktop | ![WF-02 Pendaftaran Antrean dan Update Status](Prototype/prototype-WF-02-cleandrive.png) |
-| `WF-03` | Catat Transaksi & Pratinjau Cetak Nota | Kasir / Admin | Desktop | ![WF-03 Catat Transaksi dan Pratinjau Nota](Prototype/prototype-WF-03-cleandrive.png) |
-| `WF-04` | Kelola Paket Layanan | Kasir / Admin | Desktop | ![WF-04 Kelola Paket Layanan](Prototype/prototype-WF-04-cleandrive.png) |
-| `WF-05` | Kelola Data Member | Kasir / Admin | Desktop | ![WF-05 Kelola Data Member](Prototype/prototype-WF-05-cleandrive.png) |
-| `WF-06` | Pantau Status Cucian | Pelanggan | Mobile (390px) | ![WF-06 Pantau Status Cucian Mobile](Prototype/prototype-WF-06-cleandrive.png) |
-| `WF-07` | Laporan Transaksi & Omzet | Owner | Desktop | ![WF-07 Laporan Transaksi dan Omzet](Prototype/prototype-WF-07-cleandrive.png) |
-
-</details>
+| `WF-01` | Login Sistem | Semua Aktor | Desktop | `prototype-WF-01-cleandrive` |
+| `WF-02` | Pendaftaran Antrean & Update Status | Kasir / Admin | Desktop | `prototype-WF-02-cleandrive` |
+| `WF-03` | Catat Transaksi & Pratinjau Cetak Nota | Kasir / Admin | Desktop | `prototype-WF-03-cleandrive` |
+| `WF-04` | Kelola Paket Layanan | Kasir / Admin | Desktop | `prototype-WF-04-cleandrive` |
+| `WF-05` | Kelola Data Member | Kasir / Admin | Desktop | `prototype-WF-05-cleandrive` |
+| `WF-06` | Pantau Status Cucian | Pelanggan | Mobile (390px) | `prototype-WF-06-cleandrive` |
+| `WF-07` | Laporan Transaksi & Omzet | Owner | Desktop | `prototype-WF-07-cleandrive` |
 
 ---
 
-## 7. Struktur Direktori Repositori
+## 7. Konvensi Penamaan Berkas dan Struktur Direktori Repositori
+
+Untuk memudahkan pemeriksaan, pengelolaan versi, dan pengurutan otomatis pada VS Code maupun GitHub, berkas artefak satuan menggunakan pola penamaan standar `K8_[jenis_artefak]_[nomor_urut]_[nama_use_case]_v01.[ekstensi]`.
 
 ```text
-.
-├── Use Case/        # Use Case Diagram (.drawio, .png)
-├── Skenario/        # 9 Skenario Use Case K8_skenario_01 s.d. 09 (.drawio, .png, .pdf)
-├── Activity/        # 10 Activity Diagram K8_activity_01 s.d. 10 (.drawio, .png, .svg)
-├── Sequence/        # 9 Sequence Diagram K8_sequence_01 s.d. 09 (.drawio, .png, .svg)
-├── Class/           # Class Diagram (.drawio, .png, .svg)
-├── Component/       # Component Diagram (.drawio, .png, .svg)
-├── Deployment/      # Deployment Diagram (.drawio, .png, .svg)
-├── Prototype/       # 7 Layar Prototype WF-01 s.d. WF-07 (.drawio, .png, .svg)
-├── deskripsi.md     # Penjelasan naratif lengkap latar belakang dan setiap artefak
-└── README.md        # Dokumentasi utama repositori dan galeri pratinjau diagram
+Kelompok_8_UML_Sistem_Manajemen_Carwash/
+├── 00_Deskripsi/     # Penjelasan naratif lengkap latar belakang dan setiap artefak (deskripsi.md)
+├── 01_Usecase/       # Use Case Diagram (.drawio, .png)
+├── 02_Skenario/      # 9 Skenario Use Case K8_skenario_01 s.d. 09 (.drawio, .png)
+├── 03_Activity/      # 10 Activity Diagram K8_activity_01 s.d. 10 (.drawio, .png)
+├── 04_Squence/       # 9 Sequence Diagram K8_sequence_01 s.d. 09 (.drawio, .png)
+├── 05_Class/         # Class Diagram (.drawio, .png)
+├── 06_Component/     # Component Diagram (.drawio, .png)
+├── 07_Deployment/    # Deployment Diagram (.drawio, .png)
+├── 08_Prototype/     # 7 Layar Prototype WF-01 s.d. WF-07 (.drawio, .png)
+└── README.md         # Dokumentasi utama repositori dan ringkasan seluruh artefak
 ```
 
 ---
 
 ## 8. Petunjuk Membuka Berkas Diagram
 
-1. **Melihat pratinjau gambar:** Berkas berformat `.png` dan `.svg` pada masing-masing direktori dapat dibuka dan diperiksa secara langsung melalui antarmuka repositori GitHub.
-2. **Menyunting berkas sumber diagram:** Unduh berkas berformat `.drawio`, kemudian buka menggunakan aplikasi desktop **Draw.io** atau layanan web `app.diagrams.net`. Berkas sumber tersedia dalam format satuan per diagram (dengan pola penamaan `K8_[jenis]_[nomor]_[nama]_v01.drawio`) maupun berkas gabungan multi-tab untuk memudahkan peninjauan menyeluruh.
+1. **Melihat pratinjau gambar:** Berkas berformat `.png` dan `.svg` pada masing-masing direktori dapat dibuka secara langsung melalui antarmuka repositori GitHub.
+2. **Menyunting berkas sumber diagram:** Unduh berkas berformat `.drawio`, kemudian buka menggunakan aplikasi desktop **Draw.io** atau melalui peramban pada alamat `app.diagrams.net`. Berkas sumber tersedia dalam format satuan per diagram maupun berkas gabungan multi-tab untuk memudahkan peninjauan menyeluruh.
